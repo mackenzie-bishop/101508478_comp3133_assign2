@@ -1,0 +1,20 @@
+<app-navbar></app-navbar>
+<div class="container py-4" *ngIf="employee as e">
+  <div class="card shadow p-4">
+    <div class="row g-4 align-items-start">
+      <div class="col-md-4 text-center">
+        <img *ngIf="e.profilePicture" [src]="e.profilePicture" class="img-fluid rounded" style="max-height:300px; object-fit:cover;">
+      </div>
+      <div class="col-md-8">
+        <h2>{{ e.firstName }} {{ e.lastName }}</h2>
+        <p><strong>Email:</strong> {{ e.email }}</p>
+        <p><strong>Phone:</strong> {{ e.phone || 'N/A' }}</p>
+        <p><strong>Department:</strong> {{ e.department }}</p>
+        <p><strong>Position:</strong> {{ e.position }}</p>
+        <p><strong>Salary:</strong> {{ e.salary | currency }}</p>
+        <p><strong>Date of Joining:</strong> {{ e.dateOfJoining || 'N/A' }}</p>
+        <a routerLink="/employees" class="btn btn-secondary">Back</a>
+      </div>
+    </div>
+  </div>
+</div>
